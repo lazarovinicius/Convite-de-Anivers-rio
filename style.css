@@ -1,0 +1,259 @@
+/* Estilo geral */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #0800ff, #0e56d2);
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto; /* centraliza */
+}
+
+@media (max-width: 800px) {
+  img {
+    max-width: 80%; /* ocupa menos espaço no celular */
+  }
+}
+
+
+#timer {
+  font-size: 2.0em;
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff, 0 0 30px #00ccff;
+  animation: pulsar 1.5s infinite;
+}
+
+@keyframes pulsar {
+  0%, 100% { text-shadow: 0 0 10px #00ffff; }
+  50% { text-shadow: 0 0 30px #00ccff; }
+}
+
+
+
+
+
+#topo, #topo h1, #topo h2, #topo h3, #topo p, #topo span {
+  color: white;
+}
+
+
+#topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #004354, #004AAD, #007BFF);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border-bottom: 2px solid #ddd;
+}
+
+/* Cada coluna */
+#topo .coluna {
+  flex: 1;
+  padding: 10px;
+}
+
+/* Centralizar só o meio */
+#topo .centro {
+  text-align: center;
+}
+
+/* Alinhar direita */
+#topo .direita {
+  text-align: right;
+}
+
+/* Lista de convidados */
+#confirmacao {
+  text-align: center;
+  margin: 40px auto;
+  max-width: 600px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#formConfirmacao input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+
+#formConfirmacao button:hover {
+  background: #00c3ff;
+}
+
+#listaConvidados {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+#listaConvidados li {
+  background: #f0f0f0;
+  margin: 5px auto;
+  padding: 10px;
+  border-radius: 8px;
+  width: 250px;
+  text-align: center;
+}
+
+/* Rodapé */
+footer {
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.85);
+  border-top: 2px solid #ddd;
+}
+
+/* Responsivo */
+@media (max-width: 800px) {
+  #topo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #topo .esquerda, 
+  #topo .meio, 
+  #topo .direita {
+    width: 100%;
+    margin: 10px 0;
+    text-align: center;
+  }
+
+@media (max-width: 800px) {
+  /* Espaçamento lateral no celular */
+  #confirmacao {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  #listaConvidados li {
+    width: 90%; /* ocupa quase toda a largura, mas com margem */
+  }
+}
+
+
+
+  /* Ajustes de fontes */
+  h1 {
+    font-size: 1.8em; /* título menor no celular */
+  }
+  h2 {
+    font-size: 1.5em;
+  }
+  p {
+    font-size: 1em; /* texto legível */
+  }
+
+  /* Botões mais confortáveis */
+  button {
+    font-size: 1em;
+    padding: 10px 15px;
+    border-radius: 8px;
+  }
+}
+
+
+
+button, 
+#botaoLocalizacao {
+  position: relative;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(90deg, #007BFF, #00C6FF);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 140, 255, 0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Ao passar o mouse: aumenta e o brilho fica mais intenso */
+button:hover, 
+#botaoLocalizacao:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.8);
+}
+
+/* Efeito de brilho em movimento */
+button::before, 
+#botaoLocalizacao::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg, 
+    transparent, 
+    rgba(0, 255, 255, 0.7), 
+    transparent
+  );
+  transition: left 0.8s ease-in-out;
+}
+
+/* Quando o mouse passa: o brilho desliza */
+button:hover::before, 
+#botaoLocalizacao:hover::before {
+  left: 100%;
+}
+
+
+
+/* ===== Botão de remover convidados ===== */
+.lista-convidados li {
+  position: relative;
+  display: flex;
+  justify-content: center; /* Centraliza o nome */
+  align-items: center;
+  background: linear-gradient(145deg, #f7f7f7, #e6e6e6);
+  margin: 10px auto;
+  padding: 10px 15px;
+  border-radius: 10px;
+  width: 250px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+  color: #333;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.lista-convidados li:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.3);
+}
+
+/* Botão de remover */
+.lista-convidados button {
+  position: absolute;
+  right: 10px; /* Mantém o botão à direita */
+  background: #ff5c5c;
+  border: none;
+  color: white;
+  font-size: 18px;
+  border-radius: 8px;
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 92, 92, 0.4);
+}
+
+.lista-convidados button:hover {
+  background: #ff1e1e;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 92, 92, 0.6);
+}

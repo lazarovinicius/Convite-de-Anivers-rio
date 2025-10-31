@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite de Aniversário</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="topo">
+    <!-- Esquerda -->
+    <div class="coluna esquerda">
+      <h2>📅 Informações</h2>
+      <p><strong>Data:</strong> 22 de Dezembro</p>
+      <p><strong>Hora:</strong> A partir das 10h</p>
+      <p><strong>Local:</strong> Chácara: Vale do Sol</p>
+      <button id="botaoLocalizacao"> Ver no mapa📍</button>
+    </div>
+
+    <!-- Centro -->
+    <div class="coluna centro">
+      <h1>🎊 Você é meu convidado! 🎊</h1>
+      <p>Você está convidado para comemorar comigo!</p>
+      <img src="Lazaro.jpeg" alt="Testando">
+    </div>
+
+    <!-- Direita -->
+    <div class="coluna direita">
+      <h2>⏳ Contagem regressiva</h2>
+      <p id="timer">00 dias 00 horas 00 minutos 00 segundos</p>
+    </div>
+  </header>
+
+  <!-- Lista de convidados -->
+  <section id="confirmacao">
+    <h2>✅ Confirme sua presença</h2>
+    <form id="formConfirmacao">
+      <input type="text" id="nomeConvidado" placeholder="Digite seu nome" required>
+      <button type="submit">Confirmar</button>
+    </form>
+    <h3>📋 Lista de Convidados Confirmados:</h3>
+    <ul id="listaConvidados" class="lista-convidados"></ul>
+    <p style="color: red; font-size: 0.9em; margin-top: 5px;">
+    🔴 Sua presença é especial, confirme apenas se tiver certeza ✨
+  </p>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>🎊 Espero você lá para comemorar! 🎊</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
