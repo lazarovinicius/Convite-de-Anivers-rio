@@ -1,172 +1,81 @@
-/* Estilo geral */
+
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   background: linear-gradient(135deg, #0800ff, #0e56d2);
-  color: #333;
+  color: white;
   margin: 0;
   padding: 0;
-}
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 0 auto; /* centraliza */
+  min-height: 100vh;
 }
 
-@media (max-width: 800px) {
-  img {
-    max-width: 80%; /* ocupa menos espaço no celular */
-  }
-}
-
-
-#timer {
-  font-size: 2.0em;
-  font-weight: bold;
-  color: #00ffff;
-  text-shadow: 0 0 15px #00ffff, 0 0 30px #00ccff;
-  animation: pulsar 1.5s infinite;
-}
-
-@keyframes pulsar {
-  0%, 100% { text-shadow: 0 0 10px #00ffff; }
-  50% { text-shadow: 0 0 30px #00ccff; }
-}
-
-
-
-
-
-#topo, #topo h1, #topo h2, #topo h3, #topo p, #topo span {
-  color: white;
-}
-
+/* ==============================
+   CABEÇALHO DO CONVITE
+================================= */
 
 #topo {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  background: linear-gradient(135deg, #004354, #004AAD, #007BFF);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  border-bottom: 2px solid #ddd;
+  gap: 30px;
+  padding: 30px;
+  background: linear-gradient(
+    135deg,
+    #004354,
+    #004AAD,
+    #007BFF
+  );
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Cada coluna */
 #topo .coluna {
   flex: 1;
+  min-width: 0;
   padding: 10px;
 }
 
-/* Centralizar só o meio */
+#topo .esquerda {
+  text-align: left;
+}
+
 #topo .centro {
   text-align: center;
 }
 
-/* Alinhar direita */
-#topo .direita {
-  text-align: right;
+#topo h1 {
+  font-size: 32px;
+  margin-top: 0;
 }
 
-/* Lista de convidados */
-#confirmacao {
-  text-align: center;
-  margin: 40px auto;
-  max-width: 600px;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+#topo h2 {
+  font-size: 25px;
 }
 
-#formConfirmacao input {
-  padding: 10px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+#topo p {
+  font-size: 17px;
+  line-height: 1.6;
 }
 
-
-#formConfirmacao button:hover {
-  background: #00c3ff;
+#topo img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 20px auto 0;
 }
 
-#listaConvidados {
-  list-style: none;
-  padding: 0;
-  margin-top: 20px;
-}
+/* ==============================
+   BOTÃO DE LOCALIZAÇÃO
+================================= */
 
-#listaConvidados li {
-  background: #f0f0f0;
-  margin: 5px auto;
-  padding: 10px;
-  border-radius: 8px;
-  width: 250px;
-  text-align: center;
-}
-
-/* Rodapé */
-footer {
-  text-align: center;
-  padding: 15px;
-  margin-top: 30px;
-  background: rgba(255, 255, 255, 0.85);
-  border-top: 2px solid #ddd;
-}
-
-/* Responsivo */
-@media (max-width: 800px) {
-  #topo {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  #topo .esquerda, 
-  #topo .meio, 
-  #topo .direita {
-    width: 100%;
-    margin: 10px 0;
-    text-align: center;
-  }
-
-@media (max-width: 800px) {
-  /* Espaçamento lateral no celular */
-  #confirmacao {
-    margin: 20px;
-    padding: 20px;
-    border-radius: 12px;
-  }
-
-  #listaConvidados li {
-    width: 90%; /* ocupa quase toda a largura, mas com margem */
-  }
-}
-
-
-
-  /* Ajustes de fontes */
-  h1 {
-    font-size: 1.8em; /* título menor no celular */
-  }
-  h2 {
-    font-size: 1.5em;
-  }
-  p {
-    font-size: 1em; /* texto legível */
-  }
-
-  /* Botões mais confortáveis */
-  button {
-    font-size: 1em;
-    padding: 10px 15px;
-    border-radius: 8px;
-  }
-}
-
-
-
-button, 
 #botaoLocalizacao {
   position: relative;
   padding: 12px 18px;
@@ -182,15 +91,11 @@ button,
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/* Ao passar o mouse: aumenta e o brilho fica mais intenso */
-button:hover, 
 #botaoLocalizacao:hover {
-  transform: scale(1.08);
+  transform: scale(1.05);
   box-shadow: 0 0 25px rgba(0, 200, 255, 0.8);
 }
 
-/* Efeito de brilho em movimento */
-button::before, 
 #botaoLocalizacao::before {
   content: "";
   position: absolute;
@@ -199,61 +104,229 @@ button::before,
   width: 100%;
   height: 100%;
   background: linear-gradient(
-    120deg, 
-    transparent, 
-    rgba(0, 255, 255, 0.7), 
+    120deg,
+    transparent,
+    rgba(0, 255, 255, 0.7),
     transparent
   );
   transition: left 0.8s ease-in-out;
 }
 
-/* Quando o mouse passa: o brilho desliza */
-button:hover::before, 
 #botaoLocalizacao:hover::before {
   left: 100%;
 }
 
+/* ==============================
+   CONTAGEM REGRESSIVA
+================================= */
 
-
-/* ===== Botão de remover convidados ===== */
-.lista-convidados li {
-  position: relative;
-  display: flex;
-  justify-content: center; /* Centraliza o nome */
-  align-items: center;
-  background: linear-gradient(145deg, #f7f7f7, #e6e6e6);
-  margin: 10px auto;
-  padding: 10px 15px;
-  border-radius: 10px;
-  width: 250px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  font-weight: 500;
-  color: #333;
-  transition: transform 0.2s ease, box-shadow 0.3s ease;
+#contagem {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
 }
 
-.lista-convidados li:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 15px rgba(0, 200, 255, 0.3);
+.titulo-contagem {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 30px;
+  color: #ffffff;
 }
 
-/* Botão de remover */
-.lista-convidados button {
-  position: absolute;
-  right: 10px; /* Mantém o botão à direita */
-  background: #ff5c5c;
-  border: none;
-  color: white;
-  font-size: 18px;
-  border-radius: 8px;
-  padding: 5px 9px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 10px rgba(255, 92, 92, 0.4);
+.painel-contagem {
+  background: radial-gradient(
+    ellipse at top,
+    #112b50,
+    #070d1b 85%
+  );
+
+  border: 1px solid #284b78;
+  border-radius: 20px;
+  padding: 38px 15px 30px;
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
-.lista-convidados button:hover {
-  background: #ff1e1e;
-  transform: scale(1.1);
-  box-shadow: 0 0 15px rgba(255, 92, 92, 0.6);
+.icone-festa {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.painel-contagem h2 {
+  color: #91d8ff;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 15px;
+}
+
+.data-evento {
+  color: #b3c7e4;
+  font-size: 15px;
+  margin: 0 0 30px;
+}
+
+/* Organização dos quatro cartões */
+
+.contador {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.unidade-tempo {
+  min-width: 0;
+  text-align: center;
+}
+
+/* Cartão de cada número */
+
+.numero {
+  background: #10203a;
+  border: 1px solid #285c8e;
+  border-radius: 12px;
+
+  padding: 25px 5px;
+
+  color: #70caff;
+  font-size: clamp(24px, 5vw, 46px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+
+  text-shadow: 0 0 18px rgba(36, 138, 255, 0.5);
+
+  margin-bottom: 18px;
+}
+
+.unidade-tempo span {
+  color: #b3c7e4;
+  font-size: 14px;
+}
+
+#mensagemFesta {
+  margin: 25px 0 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #91d8ff;
+}
+
+/* ==============================
+   RODAPÉ
+================================= */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  border-top: 2px solid #ddd;
+  color: #004AAD;
+  font-weight: bold;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ==============================
+   RESPONSIVIDADE PARA CELULARES
+================================= */
+
+@media (max-width: 800px) {
+
+  #topo {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 15px;
+  }
+
+  #topo .coluna {
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  #topo .esquerda,
+  #topo .centro {
+    text-align: center;
+  }
+
+  #topo .centro {
+    order: -1;
+  }
+
+  #topo h1 {
+    font-size: 26px;
+  }
+
+  #topo h2 {
+    font-size: 22px;
+  }
+
+  #topo p {
+    font-size: 16px;
+  }
+
+  #topo img {
+    max-width: 280px;
+    width: 80%;
+  }
+
+  #contagem {
+    margin: 25px auto;
+    padding: 0 12px;
+  }
+
+  .titulo-contagem {
+    font-size: 21px;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .painel-contagem {
+    padding: 28px 10px 25px;
+    border-radius: 16px;
+  }
+
+  .painel-contagem h2 {
+    font-size: 23px;
+  }
+
+  .contador {
+    gap: 7px;
+  }
+
+  .numero {
+    padding: 18px 2px;
+    font-size: clamp(24px, 7vw, 36px);
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .unidade-tempo span {
+    font-size: 11px;
+  }
+
+  footer {
+    font-size: 14px;
+    padding: 20px 10px;
+  }
+}
+
+/* Celulares com telas menores */
+
+@media (max-width: 360px) {
+
+  .contador {
+    gap: 5px;
+  }
+
+  .numero {
+    font-size: 23px;
+  }
+
+  .unidade-tempo span {
+    font-size: 10px;
+  }
+
 }

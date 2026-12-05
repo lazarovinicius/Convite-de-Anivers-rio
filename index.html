@@ -1,50 +1,94 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Convite de Aniversário</title>
+  <meta name="theme-color" content="#0d1729">
+
+  <title>Meu Aniversário 2026</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header id="topo">
-    <!-- Esquerda -->
+
+    <!-- Informações do aniversário -->
     <div class="coluna esquerda">
       <h2>📅 Informações</h2>
-      <p><strong>Data:</strong> 22 de Dezembro</p>
-      <p><strong>Hora:</strong> A partir das 10h</p>
-      <p><strong>Local:</strong> Chácara: Vale do Sol</p>
-      <button id="botaoLocalizacao"> Ver no mapa📍</button>
+
+      <p><strong>Data:</strong> 20 de Dezembro de 2026</p>
+      <p><strong>Dia:</strong> Domingo</p>
+      <p><strong>Hora:</strong> A partir das 10:30</p>
+      <p><strong>Local:</strong> Chácara Vale do Sol</p>
+
+      <button id="botaoLocalizacao" type="button">
+        Ver no mapa 📍
+      </button>
     </div>
 
-    <!-- Centro -->
+    <!-- Apresentação do convite -->
     <div class="coluna centro">
       <h1>🎊 Você é meu convidado! 🎊</h1>
+
       <p>Você está convidado para comemorar comigo!</p>
-      <img src="Lazaro.jpeg" alt="Testando">
+
+      <img src="Lazaro.jpeg" alt="Foto do aniversariante">
     </div>
 
-    <!-- Direita -->
-    <div class="coluna direita">
-      <h2>⏳ Contagem regressiva</h2>
-      <p id="timer">00 dias 00 horas 00 minutos 00 segundos</p>
-    </div>
   </header>
 
-  <!-- Lista de convidados -->
-  <section id="confirmacao">
-    <h2>✅ Confirme sua presença</h2>
-    <form id="formConfirmacao">
-      <input type="text" id="nomeConvidado" placeholder="Digite seu nome" required>
-      <button type="submit">Confirmar</button>
-    </form>
-    <h3>📋 Lista de Convidados Confirmados:</h3>
-    <ul id="listaConvidados" class="lista-convidados"></ul>
-    <p style="color: red; font-size: 0.9em; margin-top: 5px;">
-    🔴 Sua presença é especial, confirme apenas se tiver certeza ✨
-  </p>
-  </section>
+  <!-- Contagem regressiva -->
+  <main>
+    <section id="contagem">
+
+      <h2 class="titulo-contagem">
+        Contagem regressiva
+      </h2>
+
+      <div class="painel-contagem">
+
+        <div class="icone-festa">🎉</div>
+
+        <h2>Meu aniversário 2026</h2>
+
+        <p class="data-evento">
+          20 de dezembro • 10:30
+        </p>
+
+        <div class="contador">
+
+          <div class="unidade-tempo">
+            <div class="numero" id="dias">00</div>
+            <span>Dias</span>
+          </div>
+
+          <div class="unidade-tempo">
+            <div class="numero" id="horas">00</div>
+            <span>Horas</span>
+          </div>
+
+          <div class="unidade-tempo">
+            <div class="numero" id="minutos">00</div>
+            <span>Minutos</span>
+          </div>
+
+          <div class="unidade-tempo">
+            <div class="numero" id="segundos">00</div>
+            <span>Segundos</span>
+          </div>
+
+        </div>
+
+        <p id="mensagemFesta" hidden>
+          🎉 A festa já começou! 🎉
+        </p>
+
+      </div>
+
+    </section>
+  </main>
 
   <!-- Rodapé -->
   <footer>
@@ -52,5 +96,6 @@
   </footer>
 
   <script src="script.js"></script>
+
 </body>
 </html>

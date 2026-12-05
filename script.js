@@ -1,84 +1,84 @@
-// Contagem Regressiva:
-const dataFesta = new Date(2025, 11, 22, 10, 0, 0).getTime();
-const timerElement = document.getElementById("timer");
 
-function atualizarContagem() {
-  const agora = new Date().getTime();
-  const diferenca = dataFesta - agora;
+// ==============================
+// CONTAGEM REGRESSIVA
+// ==============================
 
-  if (diferenca <= 0) {
-    timerElement.textContent = "🎉 A festa já começou! 🎉";
-    clearInterval(intervalo);
-    return;
-  }
+// Data da festa no horário de Brasília
+const dataFesta = new Date(
+  "2026-12-20T10:30:00-03:00"
+).getTime();
 
-  const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-  const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
-  const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+// Elementos da contagem regressiva
+const diasElement = document.getElementById("dias");
+const horasElement = document.getElementById("horas");
+const minutosElement = document.getElementById("minutos");
+const segundosElement = document.getElementById("segundos");
 
-  timerElement.textContent = `${dias} dias ${horas} horas ${minutos} minutos ${segundos} segundos`;
+const mensagemFesta = document.getElementById("mensagemFesta");
+
+// Adiciona zero à esquerda dos números
+function formatarNumero(numero) {
+  return String(numero).padStart(2, "0");
 }
 
+// Atualiza a contagem regressiva
+function atualizarContagem() {
+
+  const agora = Date.now();
+
+  const diferenca = Math.max(0, dataFesta - agora);
+
+  const totalSegundos = Math.floor(diferenca / 1000);
+
+  const dias = Math.floor(totalSegundos / 86400);
+
+  const horas = Math.floor(
+    (totalSegundos % 86400) / 3600
+  );
+
+  const minutos = Math.floor(
+    (totalSegundos % 3600) / 60
+  );
+
+  const segundos = totalSegundos % 60;
+
+  diasElement.textContent = formatarNumero(dias);
+  horasElement.textContent = formatarNumero(horas);
+  minutosElement.textContent = formatarNumero(minutos);
+  segundosElement.textContent = formatarNumero(segundos);
+
+  // Quando chegar o dia da festa
+  if (diferenca === 0) {
+
+    mensagemFesta.hidden = false;
+
+    clearInterval(intervalo);
+
+  }
+
+}
+
+// Atualiza a cada segundo
 const intervalo = setInterval(atualizarContagem, 1000);
+
+// Executa imediatamente ao abrir a página
 atualizarContagem();
 
 
-// Botão de localização
-const botaoLocalizacao = document.getElementById("botaoLocalizacao");
+// ==============================
+// BOTÃO DE LOCALIZAÇÃO
+// ==============================
+
+const botaoLocalizacao = document.getElementById(
+  "botaoLocalizacao"
+);
+
 botaoLocalizacao.addEventListener("click", () => {
-  window.open("https://maps.app.goo.gl/x9bGu8hgRANQQmUj9", "_blank");
-});
 
+  window.open(
+    "https://maps.app.goo.gl/x9bGu8hgRANQQmUj9",
+    "_blank",
+    "noopener,noreferrer"
+  );
 
-// Lista de convidados
-const form = document.getElementById("formConfirmacao");
-const nomeInput = document.getElementById("nomeConvidado");
-const lista = document.getElementById("listaConvidados");
-
-// Carregar convidados já salvos
-let convidados = JSON.parse(localStorage.getItem("convidados")) || [];
-
-// Mostrar na tela
-function renderizarLista() {
-  lista.innerHTML = "";
-  convidados.forEach((nome, index) => {
-    const li = document.createElement("li");
-    li.textContent = nome;
-
-    // Botão de remover ❌
-    const botaoRemover = document.createElement("button");
-    botaoRemover.textContent = "❌";
-    botaoRemover.style.marginLeft = "10px";
-    botaoRemover.style.background = "transparent";
-    botaoRemover.style.border = "none";
-    botaoRemover.style.cursor = "pointer";
-    botaoRemover.style.fontSize = "18px";
-
-    // Ação de remover
-    botaoRemover.addEventListener("click", () => {
-      convidados.splice(index, 1); // Remove o nome da lista
-      localStorage.setItem("convidados", JSON.stringify(convidados)); // Atualiza o localStorage
-      renderizarLista(); // Atualiza a tela
-    });
-
-    li.appendChild(botaoRemover);
-    lista.appendChild(li);
-  });
-}
-renderizarLista();
-
-// Quando alguém confirma
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const nome = nomeInput.value.trim();
-
-  if (nome) {
-    convidados.push(nome);
-    localStorage.setItem("convidados", JSON.stringify(convidados));
-    renderizarLista();
-    nomeInput.value = "";
-  } else {
-    alert("Digite seu nome antes de confirmar.");
-  }
 });
